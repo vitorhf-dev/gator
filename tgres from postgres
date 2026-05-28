@@ -1,0 +1,19 @@
+                                   Table "public.feeds"
+     Column      |            Type             | Collation | Nullable |      Default      
+-----------------+-----------------------------+-----------+----------+-------------------
+ id              | uuid                        |           | not null | gen_random_uuid()
+ created_at      | timestamp without time zone |           | not null | now()
+ updated_at      | timestamp without time zone |           | not null | now()
+ name            | text                        |           | not null | 
+ url             | text                        |           | not null | 
+ user_id         | uuid                        |           | not null | 
+ last_fetched_at | timestamp without time zone |           |          | 
+Indexes:
+    "feeds_pkey" PRIMARY KEY, btree (id)
+    "feeds_url_unique" UNIQUE CONSTRAINT, btree (url)
+Foreign-key constraints:
+    "feeds_user_id_users_id_fk" FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+Referenced by:
+    TABLE "feed_follows" CONSTRAINT "feed_follows_feed_id_feeds_id_fk" FOREIGN KEY (feed_id) REFERENCES feeds(id) ON DELETE CASCADE
+    TABLE "posts" CONSTRAINT "posts_feed_id_feeds_id_fk" FOREIGN KEY (feed_id) REFERENCES feeds(id) ON DELETE CASCADE
+
